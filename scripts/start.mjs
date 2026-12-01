@@ -58,12 +58,15 @@ async function main() {
 
     const portEnv = (process.env.PORT ?? '').trim();
     const persistToEnv = (process.env.PERSIST_TO ?? '').trim();
+    const ipEnv = (process.env.IP ?? '').trim();
     const port = portEnv || '8788';
+    // No auth: listen on loopback unless told otherwise (the Docker image sets IP=0.0.0.0).
+    const ip = ipEnv || '127.0.0.1';
     const persistTo = persistToEnv || './.wrangler-kv-store';
 
     const args = [
         'dev',
-        '--ip', '0.0.0.0',
+        '--ip', ip,
         '--port', String(port),
         '--local',
         '--persist-to', persistTo,
