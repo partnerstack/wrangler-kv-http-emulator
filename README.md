@@ -28,13 +28,14 @@ docker build -t wrangler-kv-http-emulator .
 mkdir -p ./kv-data
 
 docker run --rm \
-  -p 8788:8788 \
+  -p 127.0.0.1:8788:8788 \
   -e NAMESPACES='[{"id":"test-namespace-1","binding":"TEST_KV_1"}]' \
   -v "~/.wrangler-kv-store:/data/wrangler-kv-store" \
   wrangler-kv-http
 ```
 
 - The service listens on `http://localhost:8788`.
+- The API has no authentication. Keep the `127.0.0.1:` prefix so only your machine can reach it. A plain `-p 8788:8788` publishes it to your whole network.
 - Persisted KV data is stored at `/data/wrangler-kv-store` inside the container. Mount that path to keep data between runs and to share state with other local Workers.
 - `NAMESPACES` is required and must be a JSON array of `{ id, binding }` entries.
 
@@ -109,7 +110,8 @@ Run your Workers locally with Wrangler using the same persistence directory and 
 ## Configuration
 
 - **NAMESPACES (required)**: JSON array of objects with shape `{ id: string, binding: string }`.
-- **PORT**: Currently fixed to `8788` and exposed from the container. Map it with `-p 8788:8788`.
+- **PORT**: Currently fixed to `8788` and exposed from the container. Map it with `-p 127.0.0.1:8788:8788`.
+- **IP**: Address to listen on. Defaults to `127.0.0.1` when run directly. The Docker image sets `0.0.0.0` so the port mapping works; the `-p` flag above controls who can reach it.
 - **Persistence path**: The container writes to `/data/wrangler-kv-store`. Mount a volume there to persist/share data.
 
 ---

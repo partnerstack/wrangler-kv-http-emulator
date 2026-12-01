@@ -8,7 +8,8 @@ RUN npm install --omit=dev
 
 COPY . .
 
-ENV PORT=8788 \
+ENV IP=0.0.0.0 \
+    PORT=8788 \
     PERSIST_TO=/data/wrangler-kv-store
 
 VOLUME ["/data"]
